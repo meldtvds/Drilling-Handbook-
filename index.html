@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoGroup Drilling Reference</title>
+
+  <!-- App & Home Screen Icon Metadata -->
+  <meta name="application-name" content="GeoGroup Ref" />
+  <meta name="apple-mobile-web-app-title" content="GeoGroup Ref" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#075e54" />
+  <meta name="description" content="GeoGroup Geotechnical Drilling & In-Situ Equipment Reference Handbook" />
+
+  <!-- WhatsApp / Social Link Preview Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GeoGroup Drilling & In-Situ Reference" />
+  <meta property="og:description" content="Quick lookup for Drill Rods, Core Barrels, Casing, Flow Rates, In-Situ Probes & Diamond Bits." />
+  <!-- Replace og:image with a hosted 512x512 PNG URL once uploaded online -->
+  <meta property="og:image" content="https://your-domain.com/app-icon.png" />
+
+  <!-- Embedded SVG App Icon (Browser Tab & Android Shortcut) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23075e54'/%3E%3Ccircle cx='256' cy='256' r='165' fill='none' stroke='%23ffffff' stroke-width='32'/%3E%3Ccircle cx='256' cy='256' r='82' fill='none' stroke='%23ff7f0e' stroke-width='36'/%3E%3Cpath d='M256 56v56M256 400v56M56 256h56M400 256h56' stroke='%23ffffff' stroke-width='28' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
+
+  <style>
+    :root {
+      --primary: #075e54;
+      --primary-hover: #128c7e;
+      --secondary: #107c41;
+      --bg-color: #f0f2f5;
+      --card-bg: #ffffff;
+      --text-main: #333333;
+      --text-muted: #666666;
+      --border-color: #cbd5e0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      margin: 0;
+      padding: 10px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      background: var(--card-bg);
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 18px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--primary);
+      font-size: 1.35rem;
+      margin: 0;
+      flex-grow: 1;
+    }
+
+    p.sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 2px;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+
+    select,
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      font-size: 16px; /* Prevents mobile Safari auto-zoom */
+      background-color: #ffffff;
+      color: var(--text-main);
+    }
+
+    select:focus,
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .row > div {
+      flex: 1 1 240px;
+    }
+
+    .filter-section {
+      background-color: #e6fffa;
+      border: 1px solid #38b2ac;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-title {
+      font-weight: bold;
+      color: #234e52;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      border-bottom: 2px solid #b2f5ea;
+      padding-bottom: 6px;
+    }
+
+    .results-container {
+      margin-top: 20px;
+      background: #f8f9fa;
+      border: 1px solid var(--border-color);
+      padding: 16px;
+      border-radius: 8px;
+    }
+
+    .results-title {
+      font-weight: bold;
+      color: var(--primary);
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .overview-box {
+      background: #ffffff;
+      border: 1px solid #b2f5ea;
+      border-left: 4px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .overview-title {
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .spec-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 11px 12px;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .spec-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    .spec-value {
+      font-size: 1rem;
+      color: var(--primary);
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 10px;
+      border-radius: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th,
+    td {
+      border: 1px solid #cbd5e0;
+      padding: 9px 11px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #075e54;
+      color: #ffffff;
+      white-space: nowrap;
+      font-weight: bold;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f7fafc;
+    }
+
+    .note-box {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .reset-btn {
+      background-color: #e53e3e;
+      color: #ffffff;
+      border: none;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .reset-btn:hover {
+      background-color: #c53030;
+    }
+
+    .badge {
+      background: #319795;
+      color: #ffffff;
+      padding: 3px 9px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 6px;
+      }
+      .card {
+        padding: 14px;
+      }
+      h2 {
+        font-size: 1.15rem;
+        text-align: left;
+      }
+      p.sub {
+        text-align: left;
+      }
+      .filter-section,
+      .results-container {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="header-container">
+    <h2>Drilling & In-Situ Equipment Reference</h2>
+    <button type="button" class="reset-btn" onclick="resetFilters()">Reset</button>
+  </div>
+  <p class="sub">GeoGroup Drilling Handbook Data Engine (Dimensions in mm)</p>
+
+  <!-- Filter & Selection Section -->
+  <div class="filter-section">
+    <div class="filter-title">Equipment Selection & Search</div>
+
+    <div class="row">
+      <div>
+        <label for="categorySelect">Select Category:</label>
+        <select id="categorySelect" onchange="onCategoryChange()">
+          <option value="all">-- All Categories --</option>
+          <option value="drill_rods">Drill Rods</option>
+          <option value="core_barrels">Core Barrels & Bits</option>
+          <option value="casing">Flush Jointed Casing</option>
+          <option value="flow_rates">Drilling Fluid Flow Rates</option>
+          <option value="insitu">In-Situ Testing (CPTu, SDMT, eVST)</option>
+          <option value="diamond_bits">Diamond & Washboring Bits</option>
+        </select>
+      </div>
+      <div>
+        <label for="equipmentSelect">Select Specific Equipment / Size:</label>
+        <select id="equipmentSelect" onchange="onEquipmentChange()">
+          <option value="all">-- All Items in Category --</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="bitSeriesWrapper" class="hidden">
+      <label for="bitSeriesSelect">Select Series / Designation:</label>
+      <select id="bitSeriesSelect" onchange="onBitSeriesChange()">
+        <option value="all">-- All Series / Designations --</option>
+      </select>
+    </div>
+
+    <label for="searchInput">Quick Keyword Search:</label>
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Type size, model, rock or soil type (e.g., NQ, 12/14', Pagani, Blade)..."
+      oninput="onSearchInput()"
+    />
+  </div>
+
+  <!-- Results Display Section -->
+  <div class="results-container" id="resultsContainer">
+    <div class="results-title">
+      <span id="resultsHeading">Equipment Specifications</span>
+      <span id="matchCount" class="badge">0 items</span>
+    </div>
+
+    <div id="bitOverviewBox" class="overview-box hidden"></div>
+
+    <div id="cardDetails" class="spec-grid hidden"></div>
+
+    <div class="table-responsive">
+      <table id="specTable">
+        <thead>
+          <tr id="tableHeader"></tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <div id="categoryNoteBox" class="note-box"></div>
+  </div>
+</div>
+
+<script>
+  // Generate 512x512 PNG Apple Touch Icon dynamically for iOS "Add to Home Screen"
+  (function generateAppleAppIcon() {
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      // App background
+      ctx.fillStyle = "#075e54";
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Outer white drill ring
+      ctx.beginPath();
+      ctx.arc(256, 256, 165, 0, Math.PI * 2);
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 32;
+      ctx.stroke();
+
+      // Inner orange core ring
+      ctx.beginPath();
+      ctx.arc(256, 256, 82, 0, Math.PI * 2);
+      ctx.strokeStyle = "#ff7f0e";
+      ctx.lineWidth = 36;
+      ctx.stroke();
+
+      // Crosshairs
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 28;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(256, 56); ctx.lineTo(256, 112);
+      ctx.moveTo(256, 400); ctx.lineTo(256, 456);
+      ctx.moveTo(56, 256); ctx.lineTo(112, 256);
+      ctx.moveTo(400, 256); ctx.lineTo(456, 256);
+      ctx.stroke();
+
+      const appleIconLink = document.getElementById("appleTouchIcon");
+      if (appleIconLink) {
+        appleIconLink.href = canvas.toDataURL("image/png");
+      }
+    } catch (e) {}
+  })();
+
+  const HANDBOOK_DATA = {
+    drill_rods: {
+      label: "Drill Rods",
+      note: "Standard rod body dimensions. BWY heavy-duty rod features an 8.00 mm wall thickness, 19.00 mm coupling ID, and 5 T.P.I. threads.",
+      items: [
+        { size: "AQ", od: 44.50, id: 34.90, wall: 4.80, couplingId: 34.90, tpi: 4, outerArea: 15.60, innerArea: 9.60, annulusArea: 6.00, mass: 4.63 },
+        { size: "BQ", od: 55.60, id: 46.00, wall: 4.80, couplingId: 46.00, tpi: 3, outerArea: 24.30, innerArea: 16.60, annulusArea: 7.70, mass: 5.97 },
+        { size: "NQ", od: 70.00, id: 60.30, wall: 4.90, couplingId: 60.30, tpi: 3, outerArea: 38.50, innerArea: 28.60, annulusArea: 9.90, mass: 7.58 },
+        { size: "HQ", od: 88.90, id: 77.80, wall: 5.60, couplingId: 77.80, tpi: 3, outerArea: 62.10, innerArea: 47.50, annulusArea: 14.50, mass: 11.45 },
+        { size: "PQ", od: 114.30, id: 103.20, wall: 5.60, couplingId: 103.20, tpi: 3, outerArea: 102.60, innerArea: 83.60, annulusArea: 19.00, mass: 15.26 },
+        { size: "BWY", od: 54.00, id: 38.10, wall: 8.00, couplingId: 19.00, tpi: 5, outerArea: 22.90, innerArea: 11.40, annulusArea: 11.50, mass: 9.10 }
+      ]
+    },
+    core_barrels: {
+      label: "Core Barrels & Bits",
+      note: "Triple-tube systems (HQ3, PQ3) and thin-wall configurations (NWD4, TNW) modify Core Bit ID and Core Diameter while maintaining outer hole gauge.",
+      items: [
+        { design: "AQ", bitOd: 47.63, bitId: 26.97, reamingOd: 48.01, coreDia: 26.70, coreArea: 5.60, areaPct: 30.70, holeAreaVol: 18.30 },
+        { design: "BQ", bitOd: 59.56, bitId: 36.40, reamingOd: 59.94, coreDia: 36.20, coreArea: 10.30, areaPct: 36.10, holeAreaVol: 28.50 },
+        { design: "NQ", bitOd: 75.31, bitId: 47.63, reamingOd: 75.69, coreDia: 47.40, coreArea: 17.60, areaPct: 38.90, holeAreaVol: 45.30 },
+        { design: "NWD4", bitOd: 75.31, bitId: 52.55, reamingOd: 75.69, coreDia: 52.30, coreArea: 21.48, areaPct: 47.50, holeAreaVol: 45.30 },
+        { design: "TNW", bitOd: 75.31, bitId: 60.50, reamingOd: 75.69, coreDia: 60.30, coreArea: 28.50, areaPct: 62.90, holeAreaVol: 45.30 },
+        { design: "NXC", bitOd: 91.95, bitId: 68.45, reamingOd: 92.20, coreDia: 68.20, coreArea: 36.50, areaPct: 54.40, holeAreaVol: 67.10 },
+        { design: "HQ", bitOd: 95.58, bitId: 63.50, reamingOd: 96.06, coreDia: 63.30, coreArea: 31.40, areaPct: 43.10, holeAreaVol: 72.90 },
+        { design: "HQ3", bitOd: 95.58, bitId: 61.15, reamingOd: 96.06, coreDia: 60.90, coreArea: 29.13, areaPct: 40.00, holeAreaVol: 72.90 },
+        { design: "PQ", bitOd: 122.05, bitId: 84.96, reamingOd: 122.61, coreDia: 84.70, coreArea: 56.40, areaPct: 47.50, holeAreaVol: 118.60 },
+        { design: "PQ3", bitOd: 122.05, bitId: 82.35, reamingOd: 122.61, coreDia: 82.10, coreArea: 52.94, areaPct: 44.60, holeAreaVol: 118.60 }
+      ]
+    },
+    casing: {
+      label: "Flush Jointed Casing",
+      note: "Flush-jointed W-series casing provides uniform internal and external diameters across joints for stabilizing overburden and upper borehole intervals.",
+      items: [
+        { size: "AW", od: 57.30, id: 48.50, tpi: 4, outerArea: 25.80, innerArea: 18.50, mass: 5.64 },
+        { size: "BW", od: 73.20, id: 60.50, tpi: 4, outerArea: 42.10, innerArea: 28.70, mass: 10.43 },
+        { size: "NW", od: 89.10, id: 76.40, tpi: 4, outerArea: 62.40, innerArea: 45.80, mass: 12.80 },
+        { size: "HW", od: 114.50, id: 101.40, tpi: 4, outerArea: 103.00, innerArea: 80.80, mass: 16.83 },
+        { size: "PW", od: 139.70, id: 125.50, tpi: 3, outerArea: 153.30, innerArea: 123.70, mass: 23.14 }
+      ]
+    },
+    flow_rates: {
+      label: "Drilling Fluid Flow Rates",
+      note: "Impregnated diamond bits require higher fluid flow rates than surface-set bits to cool the diamond matrix effectively and evacuate fine cuttings.",
+      items: [
+        { size: "AQ", impBit: "19 – 23", surfBit: "8 – 12" },
+        { size: "BQ / BQ-3", impBit: "27 – 36", surfBit: "15 – 19" },
+        { size: "NQ / NQ-3", impBit: "36 – 45", surfBit: "19 – 26" },
+        { size: "HQ / HQ-3", impBit: "45 – 55", surfBit: "23 – 42" },
+        { size: "PQ / PQ-3", impBit: "75 – 110", surfBit: "38 – 57" },
+        { size: "CHD 76", impBit: "36 – 45", surfBit: "19 – 26" },
+        { size: "CHD 101", impBit: "45 – 55", surfBit: "23 – 42" }
+      ]
+    },
+    insitu: {
+      label: "In-Situ Testing",
+      note: "AP van den Berg eVST Blade sizes (mm): Small = 80x40x1.2 | Medium = 100x50x1.5 | Large = 150x75x2.0.",
+      items: [
+        { manufacturer: "Pagani", equipment: "CPTu", od: 36.00, notes: "Standard 10 cm² piezocone probe" },
+        { manufacturer: "Pagani", equipment: "S-CPTu", od: 47.50, notes: "Seismic piezocone module" },
+        { manufacturer: "Gouda", equipment: "10cm²", od: 36.00, notes: "10 cm² cone penetrometer" },
+        { manufacturer: "Gouda", equipment: "15cm²", od: 44.00, notes: "15 cm² cone penetrometer" },
+        { manufacturer: "Gouda", equipment: "S-CPTu", od: 52.00, notes: "Seismic piezocone probe" },
+        { manufacturer: "Gouda", equipment: "C-CPTu", od: 44.00, notes: "Conductivity piezocone probe" },
+        { manufacturer: "AP van den Berg", equipment: "eVST - Unprotected", od: 65.00, notes: "Blade: 80x40x1.2 mm" },
+        { manufacturer: "AP van den Berg", equipment: "eVST - Protected", od: 90.00, notes: "Blade: 100x50x1.5 / 150x75x2.0 mm" },
+        { manufacturer: "AP van den Berg", equipment: "MOSTAP 35", od: 60.00, notes: "Continuous soil sampler (35 mm)" },
+        { manufacturer: "AP van den Berg", equipment: "MOSTAP 65", od: 90.00, notes: "Continuous soil sampler (65 mm)" },
+        { manufacturer: "Marchetti", equipment: "Medusa", od: 95.00, notes: "Self-contained motorized flat dilatometer" },
+        { manufacturer: "Marchetti", equipment: "Seismic", od: 52.00, notes: "Seismic dilatometer module (SDMT)" }
+      ]
+    },
+    diamond_bits: {
+      label: "Diamond & Washboring Bits",
+      note: "Stepped crown profiles use tiered steps to stabilize and center the bit across alternating soft and hard layers. Surface-set bits are used for soils only (Soft, Medium, Hard). Blade bits are for washboring in soils; Tricone bits are for washboring in rock.",
+      overviews: {
+        "Impregnated": "Metal powder and diamond matrix that wears away during drilling to expose fresh diamonds. Available in Flat, Rounded, Stepped, Conical, Double Stepped, and Circular Saw-Teeth (V-Ring) crown profiles across Soft to Ultra-Hard rock formations.",
+        "Surface Set": "Single layer of natural diamonds set in a hard matrix — used for soils only (Soft, Medium, and Hard soil consistencies) with Flat-Round, Semi-Round, Stepped, Conical, Pilot, and Biconical crown profiles.",
+        "Blade Bit": "Non-coring rotary drag/wing bit with tungsten-carbide blades — used for washboring in soils.",
+        "Tricone Bit": "Non-coring 3-cone rotary roller bit — used for washboring in rock."
+      },
+      items: [
+        { bitType: "Impregnated", series: "Series 1", formation: "Soft formations", rockOrSoil: "Limestone, Sandstone, Shale", application: "Very wear-resistant matrix for long bit life; also suitable for medium-hard, broken formations." },
+        { bitType: "Impregnated", series: "Series 2", formation: "Soft to large-grained medium formations", rockOrSoil: "Limestone, Sandstone, Andesite", application: "Good bit life; also suitable for concrete containing reinforcing steel." },
+        { bitType: "Impregnated", series: "Series 4", formation: "Soft to medium-hard formations", rockOrSoil: "Sandstone, Andesite, Schist", application: "Good alternative to Series 6 on high-torque, low-RPM rigs." },
+        { bitType: "Impregnated", series: "Series 6", formation: "Medium-hard formations", rockOrSoil: "Andesite, Schist, Pegmatite, Basalt", application: "General-purpose bit; particularly useful where formation hardness varies." },
+        { bitType: "Impregnated", series: "Series 7", formation: "Medium-hard to hard formations", rockOrSoil: "Pegmatite, Basalt, Diorite, Granite", application: "Suitable for formations containing a mixture of medium-hard and hard material." },
+        { bitType: "Impregnated", series: "Series 8", formation: "Hard formations", rockOrSoil: "Basalt, Diorite, Granite, Rhyolite, Gneiss", application: "General-purpose hard-rock bit; improves production in medium-hard formations." },
+        { bitType: "Impregnated", series: "Series 9", formation: "Very hard to ultra-hard formations", rockOrSoil: "Granite, Rhyolite, Gneiss, Quartzite", application: "Free-cutting matrix; also useful in medium-hard formations on low-torque rigs." },
+        { bitType: "Impregnated", series: "Series 10", formation: "Ultra-hard, fine-grained formations", rockOrSoil: "Quartzite, Taconite, Jasperite, Chert", application: "Alternative for very/ultra-hard formations when drilling with a low-torque rig." },
+        { bitType: "Impregnated", series: "12/14'", formation: "Ultra-hard formations (harder than Series 10)", rockOrSoil: "Dense Quartzite, Taconite, Jasperite, Silicified Chert", application: "Specialized free-cutting matrix engineered for ultra-hard, extremely abrasive rock formations harder than Series 10." },
+        { bitType: "Surface Set", series: "SS 6/10", formation: "Soft Soils", rockOrSoil: "Very fine diamond size (Soils only)", application: "Soft cohesive clays, silts, and loose fine soils." },
+        { bitType: "Surface Set", series: "SS 10/15", formation: "Soft Soils", rockOrSoil: "Fine diamond size (Soils only)", application: "Soft to firm cohesive soils and fine silty sands." },
+        { bitType: "Surface Set", series: "SS 15/25", formation: "Soft to Medium Soils", rockOrSoil: "Fine to medium diamond size (Soils only)", application: "Firm clays and medium-dense sands." },
+        { bitType: "Surface Set", series: "SS 25/35", formation: "Medium Soils", rockOrSoil: "Medium diamond size (Soils only)", application: "Stiff clays, dense sands, and sandy soils." },
+        { bitType: "Surface Set", series: "SS 35/45", formation: "Medium to Hard Soils", rockOrSoil: "Medium to coarse diamond size (Soils only)", application: "Very stiff clays and dense gravelly soils." },
+        { bitType: "Surface Set", series: "SS 45/55", formation: "Hard Soils", rockOrSoil: "Coarse diamond size (Soils only)", application: "Hard desiccated clays, hardpan, and coarse gravelly soils." },
+        { bitType: "Surface Set", series: "SS 55/70", formation: "Hard Soils", rockOrSoil: "Very coarse diamond size (Soils only)", application: "Very hard cemented soils, cobbly horizons, and dense glacial till." },
+        { bitType: "Blade Bit", series: "Blade Bit", formation: "Soils (Washboring)", rockOrSoil: "Unconsolidated clays, silts, and sands", application: "Used for washboring in soils." },
+        { bitType: "Tricone Bit", series: "Tricone Bit", formation: "Rock (Washboring)", rockOrSoil: "Soft, medium, and hard rock strata", application: "Used for washboring in rock." }
+      ]
+    }
+  };
+
+  const BIT_TYPES = ["Impregnated", "Surface Set", "Blade Bit", "Tricone Bit"];
+
+  function populateEquipmentDropdown(category) {
+    const eqSelect = document.getElementById("equipmentSelect");
+    const seriesWrapper = document.getElementById("bitSeriesWrapper");
+    const seriesSelect = document.getElementById("bitSeriesSelect");
+
+    eqSelect.innerHTML = '<option value="all">-- All Items in Category --</option>';
+    seriesWrapper.classList.add("hidden");
+    seriesSelect.innerHTML = '<option value="all">-- All Series / Designations --</option>';
+
+    if (category === "all") return;
+
+    if (category === "diamond_bits") {
+      BIT_TYPES.forEach((bType) => {
+        const opt = document.createElement("option");
+        opt.value = bType;
+        opt.textContent = bType;
+        eqSelect.appendChild(opt);
+      });
+      return;
+    }
+
+    const items = HANDBOOK_DATA[category].items || [];
+    items.forEach((item, index) => {
+      const opt = document.createElement("option");
+      opt.value = String(index);
+      if (category === "drill_rods") opt.textContent = item.size;
+      else if (category === "core_barrels") opt.textContent = item.design;
+      else if (category === "casing") opt.textContent = item.size;
+      else if (category === "flow_rates") opt.textContent = item.size;
+      else if (category === "insitu") opt.textContent = `${item.manufacturer} — ${item.equipment}`;
+      eqSelect.appendChild(opt);
+    });
+  }
+
+  function populateBitSeriesDropdown(selectedBitType) {
+    const seriesWrapper = document.getElementById("bitSeriesWrapper");
+    const seriesSelect = document.getElementById("bitSeriesSelect");
+    seriesSelect.innerHTML = '<option value="all">-- All Series / Designations --</option>';
+
+    if (!selectedBitType || selectedBitType === "all" || selectedBitType === "Blade Bit" || selectedBitType === "Tricone Bit") {
+      seriesWrapper.classList.add("hidden");
+      return;
+    }
+
+    const matching = HANDBOOK_DATA.diamond_bits.items.filter(i => i.bitType === selectedBitType);
+    matching.forEach((item) => {
+      const opt = document.createElement("option");
+      opt.value = item.series;
+      opt.textContent = item.series;
+      seriesSelect.appendChild(opt);
+    });
+    seriesWrapper.classList.remove("hidden");
+  }
+
+  function onCategoryChange() {
+    const cat = document.getElementById("categorySelect").value;
+    populateEquipmentDropdown(cat);
+    renderTable();
+  }
+
+  function onEquipmentChange() {
+    const cat = document.getElementById("categorySelect").value;
+    const eqVal = document.getElementById("equipmentSelect").value;
+    if (cat === "diamond_bits") {
+      populateBitSeriesDropdown(eqVal);
+    }
+    renderTable();
+  }
+
+  function onBitSeriesChange() {
+    renderTable();
+  }
+
+  function onSearchInput() {
+    renderTable();
+  }
+
+  function formatValue(val) {
+    if (typeof val === "number" && !Number.isInteger(val)) {
+      return val.toFixed(2);
+    }
+    return val;
+  }
+
+  function formatLabel(key) {
+    const labels = {
+      size: "Size",
+      design: "Core Barrel Design",
+      od: "Nominal OD (mm)",
+      id: "Nominal ID (mm)",
+      wall: "Wall Thickness (mm)",
+      couplingId: "Coupling ID (mm)",
+      tpi: "Coupling T.P.I.",
+      outerArea: "Outer Area/Vol (cm²/10m)",
+      innerArea: "Inner Area/Vol (cm²/10m)",
+      annulusArea: "Annulus Area/Vol (cm²/10m)",
+      mass: "Mass (kg/m)",
+      bitOd: "Core Bit OD Set (mm)",
+      bitId: "Core Bit ID Set (mm)",
+      reamingOd: "Reaming Shell OD Set (mm)",
+      coreDia: "Core Diameter (mm)",
+      coreArea: "Core Area (cm²)",
+      areaPct: "Core % to Hole Area",
+      holeAreaVol: "Hole Area Vol (cm²/10m)",
+      impBit: "Impregnated Bit (ℓ/min)",
+      surfBit: "Surface Set Bit (ℓ/min)",
+      manufacturer: "Manufacturer",
+      equipment: "Equipment",
+      notes: "Specifications / Notes",
+      bitType: "Bit Type",
+      series: "Series / Designation",
+      formation: "Formation / Soil Tier",
+      rockOrSoil: "Rock / Soil Specification",
+      application: "Application"
+    };
+    return labels[key] || key.replace(/([A-Z])/g, " $1").toUpperCase();
+  }
+
+  function renderTable() {
+    const cat = document.getElementById("categorySelect").value;
+    const eqVal = document.getElementById("equipmentSelect").value;
+    const bitSeriesVal = document.getElementById("bitSeriesSelect").value;
+    const query = document.getElementById("searchInput").value.toLowerCase().trim();
+
+    let dataset = [];
+    if (cat === "all") {
+      for (const k in HANDBOOK_DATA) {
+        HANDBOOK_DATA[k].items.forEach(item => {
+          dataset.push({ categoryKey: k, categoryLabel: HANDBOOK_DATA[k].label, ...item });
+        });
+      }
+    } else {
+      dataset = HANDBOOK_DATA[cat].items.map(item => ({
+        categoryKey: cat,
+        categoryLabel: HANDBOOK_DATA[cat].label,
+        ...item
+      }));
+    }
+
+    if (eqVal !== "all" && cat !== "all") {
+      if (cat === "diamond_bits") {
+        dataset = dataset.filter(d => d.bitType === eqVal);
+        if (bitSeriesVal !== "all") {
+          dataset = dataset.filter(d => d.series === bitSeriesVal);
+        }
+      } else {
+        const picked = dataset[parseInt(eqVal, 10)];
+        dataset = picked ? [picked] : [];
+      }
+    }
+
+    if (query) {
+      dataset = dataset.filter(item =>
+        Object.values(item).some(val =>
+          val !== null && val !== undefined && val.toString().toLowerCase().includes(query)
+        )
+      );
+    }
+
+    document.getElementById("resultsHeading").textContent =
+      cat === "all" ? "All Equipment Specifications" : `${HANDBOOK_DATA[cat].label} — Specifications`;
+    document.getElementById("matchCount").textContent = `${dataset.length} item${dataset.length === 1 ? "" : "s"} found`;
+
+    const noteBox = document.getElementById("categoryNoteBox");
+    noteBox.innerHTML = cat !== "all"
+      ? `<strong>Handbook Note:</strong> ${HANDBOOK_DATA[cat].note}`
+      : `<strong>Tip:</strong> Select a specific category above to view full column metrics, or type any keyword to search across all tables.`;
+
+    const bitOverviewBox = document.getElementById("bitOverviewBox");
+    if (cat === "diamond_bits" && eqVal !== "all" && HANDBOOK_DATA.diamond_bits.overviews[eqVal]) {
+      bitOverviewBox.classList.remove("hidden");
+      bitOverviewBox.innerHTML = `
+        <div class="overview-title">${eqVal} Overview</div>
+        <div>${HANDBOOK_DATA.diamond_bits.overviews[eqVal]}</div>
+      `;
+    } else {
+      bitOverviewBox.classList.add("hidden");
+      bitOverviewBox.innerHTML = "";
+    }
+
+    buildTableUI(cat, dataset);
+  }
+
+  function buildTableUI(cat, data) {
+    const thead = document.getElementById("tableHeader");
+    const tbody = document.getElementById("tableBody");
+    const cardDetails = document.getElementById("cardDetails");
+
+    thead.innerHTML = "";
+    tbody.innerHTML = "";
+    cardDetails.classList.add("hidden");
+    cardDetails.innerHTML = "";
+
+    if (data.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:#666; padding:20px;">No matching equipment found.</td></tr>`;
+      return;
+    }
+
+    if (data.length === 1) {
+      cardDetails.classList.remove("hidden");
+      const item = data[0];
+      for (const [k, v] of Object.entries(item)) {
+        if (k === "categoryKey" || k === "categoryLabel") continue;
+        const card = document.createElement("div");
+        card.className = "spec-card";
+        card.innerHTML = `
+          <div class="spec-label">${formatLabel(k)}</div>
+          <div class="spec-value">${formatValue(v)}</div>
+        `;
+        cardDetails.appendChild(card);
+      }
+    }
+
+    let headers = [];
+    if (cat === "drill_rods") {
+      headers = ["Size", "Nom. OD (mm)", "Nom. ID (mm)", "Wall (mm)", "Coupling ID (mm)", "T.P.I.", "Outer Vol", "Inner Vol", "Annulus Vol", "Mass (kg/m)"];
+      thead.innerHTML = headers.map(h => `<th>${h}</th>`).join("");
+      data.forEach(d => {
+        tbody.innerHTML += `<tr>
+          <td><b>${d.size}</b></td>
+          <td>${formatValue(d.od)}</td>
+          <td>${formatValue(d.id)}</td>
+          <td>${formatValue(d.wall)}</td>
+          <td>${formatValue(d.couplingId)}</td>
+          <td>${d.tpi}</td>
+          <td>${formatValue(d.outerArea)}</td>
+          <td>${formatValue(d.innerArea)}</td>
+          <td>${formatValue(d.annulusArea)}</td>
+          <td><b>${formatValue(d.mass)}</b></td>
+        </tr>`;
+      });
+    } else if (cat === "core_barrels") {
+      headers = ["Design", "Bit OD (mm)", "Bit ID (mm)", "Reamer OD (mm)", "Core Dia (mm)", "Core Area (cm²)", "Core % Hole", "Hole Vol (cm²/10m)"];
+      thead.innerHTML = headers.map(h => `<th>${h}</th>`).join("");
+      data.forEach(d => {
+        tbody.innerHTML += `<tr>
+          <td><b>${d.design}</b></td>
+          <td>${formatValue(d.bitOd)}</td>
+          <td>${formatValue(d.bitId)}</td>
+          <td>${formatValue(d.reamingOd)}</td>
+          <td>${formatValue(d.coreDia)}</td>
+          <td>${formatValue(d.coreArea)}</td>
+          <td>${formatValue(d.areaPct)}%</td>
+          <td>${formatValue(d.holeAreaVol)}</td>
+        </tr>`;
+      });
+    } else if (cat === "casing") {
+      headers = ["Size", "Nom. OD (mm)", "Nom. ID (mm)", "TPI", "Outer Vol (cm²/10m)", "Inner Vol (cm²/10m)", "Mass (kg/m)"];
+      thead.innerHTML = headers.map(h => `<th>${h}</th>`).join("");
+      data.forEach(d => {
+        tbody.innerHTML += `<tr>
+          <td><b>${d.size}</b></td>
+          <td>${formatValue(d.od)}</td>
+          <td>${formatValue(d.id)}</td>
+          <td>${d.tpi}</td>
+          <td>${formatValue(d.outerArea)}</td>
+          <td>${formatValue(d.innerArea)}</td>
+          <td><b>${formatValue(d.mass)}</b></td>
+        </tr>`;
+      });
+    } else if (cat === "flow_rates") {
+      headers = ["Size", "Impregnated Bit (ℓ/min)", "Surface Set Bit (ℓ/min)"];
+      thead.innerHTML = headers.map(h => `<th>${h}</th>`).join("");
+      data.forEach(d => {
+        tbody.innerHTML += `<tr>
+          <td><b>${d.size}</b></td>
+          <td><b>${d.impBit}</b></td>
+          <td><b>${d.surfBit}</b></td>
+        </tr>`;
+      });
+    } else if (cat === "insitu") {
+      headers = ["Manufacturer", "Equipment", "Nominal OD (mm)", "Specifications / Blade Sizes"];
+      thead.innerHTML = headers.map(h => `<th>${h}</th>`).join("");
+      data.forEach(d => {
+        tbody.innerHTML += `<tr>
+          <td><b>${d.manufacturer}</b></td>
+          <td>${d.equipment}</td>
+          <td><b>${formatValue(d.od)}</b></td>
+          <td>${d.notes}</td>
+        </tr>`;
+      });
+    } else if (cat === "diamond_bits") {
+      headers = ["Bit Type", "Series / Designation", "Formation / Soil Tier", "Rock / Soil Specification", "Application"];
+      thead.innerHTML = headers.map(h => `<th>${h}</th>`).join("");
+      data.forEach(d => {
+        tbody.innerHTML += `<tr>
+          <td><b>${d.bitType}</b></td>
+          <td><b>${d.series}</b></td>
+          <td>${d.formation}</td>
+          <td>${d.rockOrSoil}</td>
+          <td>${d.application}</td>
+        </tr>`;
+      });
+    } else {
+      headers = ["Category", "Identifier / Series", "Detail / Manufacturer", "OD / Rating"];
+      thead.innerHTML = headers.map(h => `<th>${h}</th>`).join("");
+      data.forEach(d => {
+        const idName = d.size || d.design || d.equipment || d.series;
+        const detail = d.manufacturer || d.bitType || (d.tpi ? `${d.tpi} TPI` : "-");
+        const rating = d.od ? `${formatValue(d.od)} mm` : (d.bitOd ? `${formatValue(d.bitOd)} mm` : (d.impBit ? `${d.impBit} ℓ/min` : d.formation));
+        tbody.innerHTML += `<tr>
+          <td><span class="badge">${d.categoryLabel}</span></td>
+          <td><b>${idName}</b></td>
+          <td>${detail}</td>
+          <td>${rating}</td>
+        </tr>`;
+      });
+    }
+  }
+
+  function resetFilters() {
+    document.getElementById("categorySelect").value = "all";
+    populateEquipmentDropdown("all");
+    document.getElementById("searchInput").value = "";
+    renderTable();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      populateEquipmentDropdown("all");
+      renderTable();
+    });
+  } else {
+    populateEquipmentDropdown("all");
+    renderTable();
+  }
+</script>
+</body>
+</html>
